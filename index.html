@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四只小猪御膳房</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🐷 四只小猪御膳房</div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-tab="home">点菜</li>
+                <li class="nav-item" data-tab="dishes">菜品管理</li>
+                <li class="nav-item" data-tab="chef">厨师工作台</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 首页：点菜 -->
+        <section id="home" class="tab-content active">
+            <div class="banner" id="banner">
+                <img id="banner-img" src="" alt="" class="banner-image">
+                <div class="banner-placeholder" id="banner-placeholder">
+                    <span>📷</span>
+                    <p>点击上传Banner</p>
+                </div>
+            </div>
+
+            <div class="category-bar">
+                <button class="category-btn active" data-category="all">全部</button>
+                <button class="category-btn" data-category="荤菜">荤菜</button>
+                <button class="category-btn" data-category="素菜">素菜</button>
+                <button class="category-btn" data-category="汤品">汤品</button>
+                <button class="category-btn" data-category="主食">主食</button>
+            </div>
+
+            <div class="dish-grid" id="dish-list">
+                <!-- 菜品列表将由JS动态生成 -->
+            </div>
+
+            <div class="selected-bar" id="selected-bar">
+                <span class="selected-text">已选 <span id="selected-count">0</span> 道菜</span>
+                <button class="submit-btn" id="submit-order">下单</button>
+            </div>
+        </section>
+
+        <!-- 菜品管理页 -->
+        <section id="dishes" class="tab-content">
+            <button class="add-dish-btn" id="add-dish">
+                <span>➕</span> 添加菜品
+            </button>
+            <div class="dishes-list" id="dishes-management-list">
+                <!-- 菜品列表将由JS动态生成 -->
+            </div>
+        </section>
+
+        <!-- 厨师工作台 -->
+        <section id="chef" class="tab-content">
+            <div class="filter-bar">
+                <button class="filter-btn active" data-status="all">全部</button>
+                <button class="filter-btn" data-status="pending">待制作</button>
+                <button class="filter-btn" data-status="cooking">制作中</button>
+                <button class="filter-btn" data-status="completed">已完成</button>
+            </div>
+
+            <div class="orders-list" id="orders-list">
+                <!-- 订单列表将由JS动态生成 -->
+            </div>
+
+            <div class="float-btn" id="show-ingredients">
+                <span>🛒</span>
+                <span>查看食材清单</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- 添加/编辑菜品弹窗 -->
+    <div class="modal" id="dish-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">添加菜品</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="dish-form">
+                <div class="form-group">
+                    <label>菜品名称 *</label>
+                    <input type="text" id="dish-name" placeholder="请输入菜品名称" required>
+                </div>
+                <div class="form-group">
+                    <label>菜品分类 *</label>
+                    <select id="dish-category">
+                        <option value="">请选择分类</option>
+                        <option value="荤菜">荤菜</option>
+                        <option value="素菜">素菜</option>
+                        <option value="汤品">汤品</option>
+                        <option value="主食">主食</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>菜品图片</label>
+                    <input type="file" id="dish-image" accept="image/*">
+                    <div class="image-preview" id="image-preview">
+                        <span>暂无图片</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>菜品描述</label>
+                    <textarea id="dish-description" placeholder="请输入菜品描述"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>所需食材</label>
+                    <div id="ingredients-inputs">
+                        <div class="ingredient-input-item">
+                            <input type="text" class="ingredient-input" placeholder="食材名称">
+                            <button type="button" class="remove-ingredient">&times;</button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-ingredient">+ 添加食材</button>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn cancel-btn">取消</button>
+                    <button type="submit" class="btn confirm-btn">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 食材清单弹窗 -->
+    <div class="modal" id="ingredients-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>食材采购清单</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="ingredients-list" id="ingredients-summary">
+                <!-- 食材列表将由JS动态生成 -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn confirm-btn">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast提示 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
